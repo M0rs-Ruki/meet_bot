@@ -1,5 +1,6 @@
 import express, { Express, Request, Response, NextFunction } from 'express';
 import cors from 'cors';
+import zoomRoutes from './routes/zoomRoutes';
 
 const app: Express = express();
 
@@ -10,12 +11,16 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.get('/', (_req: Request, res: Response) => {
-  res.json({ message: 'Welcome to MEN Backend API' });
+  res.json({ 
+    message: 'Welcome to MEN Backend API',
+    status: 'running',
+    backendUrl: `http://localhost:${process.env.PORT || 5000}`,
+    apiEndpoint: `http://localhost:${process.env.PORT || 5000}/api`
+  });
 });
 
-// API Routes (add your routes here)
-// app.use('/api/users', require('./routes/userRoutes'));
-// app.use('/api/auth', require('./routes/authRoutes'));
+// API Routes
+app.use('/api/zoom', zoomRoutes);
 
 // Error handling middleware
 interface CustomError extends Error {

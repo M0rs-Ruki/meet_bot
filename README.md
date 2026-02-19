@@ -94,6 +94,19 @@ pnpm start
 | `pnpm run build` | Build for production |
 | `pnpm run preview` | Preview production build |
 
+## MongoDB with Docker
+
+Start a MongoDB server with Docker (from the project root):
+
+```bash
+docker compose up -d
+```
+
+This runs MongoDB 7 on `localhost:27017` and creates a `meet` database. Your backend `.env` already uses `MONGODB_URI=mongodb://localhost:27017/meet`.
+
+- Stop: `docker compose down`
+- Stop and remove data: `docker compose down -v`
+
 ## Environment Setup
 
 ### Backend
